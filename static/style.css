@@ -1,0 +1,243 @@
+/* Contact Page Styles */
+.contact-card {
+    transition: transform 0.2s;
+    height: 100%;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+}
+
+.fa-li {
+    left: -2em;
+    position: absolute;
+    text-align: center;
+    width: 2em;
+    top: 0.25em;
+}
+
+:root {
+    --primary: #3b82f6;
+    --secondary: #64748b;
+    --accent: #f59e0b;
+    --light: #f8fafc;
+    --dark: #1e293b;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--light);
+}
+
+/* Modern Navbar */
+.navbar {
+    background: var(--light) !important;
+    box-shadow: 0 1px 15px rgba(0,0,0,0.05);
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.navbar-brand {
+    font-weight: 600;
+    color: var(--dark) !important;
+}
+
+.nav-link {
+    color: var(--secondary) !important;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+    color: var(--primary) !important;
+}
+
+/* Enhanced Main Content */
+.container-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Card Design */
+.card-modern {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    transition: transform 0.2s ease;
+}
+
+.card-modern:hover {
+    transform: translateY(-3px);
+}
+
+/* Button Styles */
+.btn-accent {
+    background: var(--primary);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-accent:hover {
+    background: #2563eb;
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* Form Enhancements */
+.input-modern {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 1rem;
+    transition: border-color 0.2s ease;
+}
+
+.input-modern:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Thumbnail Preview */
+.thumbnail-container {
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    background: white;
+    border: 1px solid #e2e8f0;
+}
+
+.thumbnail-container img {
+    transition: transform 0.3s ease;
+}
+
+.thumbnail-container:hover img {
+    transform: scale(1.02);
+}
+
+/* Feature Icons */
+.icon-wrapper {
+    width: 48px;
+    height: 48px;
+    background: rgba(59, 130, 246, 0.1);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+/* Hero Section */
+.hero-section {
+    background: var(--gradient);
+    border-radius: 1rem;
+    padding: 4rem 2rem;
+    margin-top: 6rem;
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.15);
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+/* Form Styles */
+.thumbnail-form {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.form-control-lg {
+    padding: 1.25rem 1.5rem;
+    border-radius: 0.75rem;
+    border: 2px solid #e2e8f0;
+    transition: all 0.3s ease;
+}
+
+.form-control-lg:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.btn-primary {
+    background: var(--gradient);
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 0.75rem;
+    transition: transform 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+}
+
+/* Thumbnail Card */
+.thumbnail-card {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.thumbnail-card:hover {
+    transform: translateY(-5px);
+}
+
+.thumbnail-preview {
+    border-radius: 1rem;
+    background: #fff;
+    padding: 1.5rem;
+}
+
+.thumbnail-img {
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.thumbnail-img:hover {
+    transform: scale(1.02);
+}
+
+/* Feature Cards */
+.feature-card {
+    background: #fff;
+    border: none;
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+}
+
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--gradient);
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .form-control-lg {
+        padding: 1rem;
+    }
+} 

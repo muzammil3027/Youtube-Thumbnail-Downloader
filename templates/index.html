@@ -1,0 +1,267 @@
+{% extends "base.html" %}
+{% block title %}YouTube Thumbnail Downloader{% endblock %}
+
+{% block content %}
+<div class="text-center mb-6">
+    <h1 class="display-5 fw-bold mb-3">Download YouTube Thumbnails</h1>
+    <p class="lead text-muted mb-5">Get high-quality preview images from any YouTube video</p>
+    
+    <div class="card-modern p-4 mb-4">
+        <form method="POST" action="/process" class="d-flex gap-2">
+            <input type="url" name="url" 
+                   class="form-control input-modern" 
+                   placeholder="Paste YouTube URL here" required>
+            <button type="submit" class="btn btn-accent">
+                <i class="fas fa-search me-2"></i>Find Thumbnail
+            </button>
+        </form>
+        {% if error %}<div class="alert alert-danger mt-3">{{ error }}</div>{% endif %}
+    </div>
+</div>
+
+{% if thumbnail_url %}
+<div class="card-modern p-4 mb-5">
+    <div class="text-center mb-4">
+        <h3 class="fw-semibold mb-3">Your Thumbnail Preview</h3>
+        <div class="thumbnail-container">
+            <img src="{{ thumbnail_url }}" class="img-fluid" alt="Thumbnail Preview">
+        </div>
+        <div class="mt-4">
+            <a href="/download?video_id={{ video_id }}" class="btn btn-accent">
+                <i class="fas fa-download me-2"></i>Download Now
+            </a>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="row g-4 mt-5">
+    <div class="col-md-4">
+        <div class="card-modern p-4 h-100">
+            <div class="icon-wrapper">
+                <i class="fas fa-bolt fa-lg"></i>
+            </div>
+            <h4 class="fw-semibold mb-2">Instant Processing</h4>
+            <p class="text-muted">Get thumbnails in seconds with our optimized system</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-modern p-4 h-100">
+            <div class="icon-wrapper">
+                <i class="fas fa-lock fa-lg"></i>
+            </div>
+            <h4 class="fw-semibold mb-2">Secure Service</h4>
+            <p class="text-muted">Your privacy is our priority - no data stored</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-modern p-4 h-100">
+            <div class="icon-wrapper">
+                <i class="fas fa-heart fa-lg"></i>
+            </div>
+            <h4 class="fw-semibold mb-2">Free Forever</h4>
+            <p class="text-muted">Premium features available at no cost</p>
+        </div>
+    </div>
+</div>
+
+<!-- Introduction Section -->
+<section class="mb-5">
+    <h2 class="mb-3">Introduction</h2>
+    <p class="lead">Are you looking for a simple and effective way to download YouTube thumbnails in high resolution? Welcome to YouTube Thumbnail Downloader, your go-to tool for extracting high-quality thumbnails from any YouTube video. Whether you're a content creator, digital marketer, or just someone who needs a video preview, our tool makes it quick and hassle-free.</p>
+</section>
+
+<!-- Content Sections -->
+<section class="mb-5">
+    <h2 class="mb-3">What is a YouTube Thumbnail?</h2>
+    <p>A YouTube thumbnail is a small preview image representing a video before you click on it. It plays a crucial role in grabbing viewers' attention and increasing click-through rates. YouTube automatically generates thumbnails for videos, but creators also have the option to upload custom thumbnails.</p>
+</section>
+
+<section class="mb-5">
+    <h2 class="mb-3">Why Download YouTube Thumbnails?</h2>
+    <div class="row">
+        <div class="col-md-6">
+            <ul class="fa-ul">
+                <li><span class="fa-li"><i class="fas fa-check text-primary"></i></span>Content Creation – Use for blog posts, social media, or presentations</li>
+                <li><span class="fa-li"><i class="fas fa-check text-primary"></i></span>SEO & Marketing – Analyze successful video thumbnails</li>
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <ul class="fa-ul">
+                <li><span class="fa-li"><i class="fas fa-check text-primary"></i></span>Video Backup – Save thumbnails as content archive</li>
+                <li><span class="fa-li"><i class="fas fa-check text-primary"></i></span>Easy Sharing – Share previews without full video links</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="mb-5">
+    <h2 class="mb-4">Features of Our YouTube Thumbnail Downloader</h2>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="feature-icon mb-3">✅</div>
+                    <h3>Free & Easy to Use</h3>
+                    <p>Our tool is completely free and does not require any software installation. Just enter the YouTube URL and download your thumbnail instantly.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="feature-icon mb-3">🎯</div>
+                    <h3>High-Quality Images</h3>
+                    <p>We provide thumbnails in multiple resolutions including HD (1280x720), SD (640x480), and Low Resolution (320x180).</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="feature-icon mb-3">⚡</div>
+                    <h3>Instant Download</h3>
+                    <p>No waiting time! Our tool extracts and provides the thumbnail in seconds.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="feature-icon mb-3">🔒</div>
+                    <h3>Safe & Secure</h3>
+                    <p>We prioritize your privacy. No data is stored or shared.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="mb-5">
+    <h2 class="mb-4">How to Use</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="step-number">1</div>
+                    <h3>Copy URL</h3>
+                    <p>Go to YouTube and copy the video link</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="step-number">2</div>
+                    <h3>Paste URL</h3>
+                    <p>Enter the link in our search bar</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="step-number">3</div>
+                    <h3>Download</h3>
+                    <p>Get your thumbnail instantly</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Supported Devices -->
+<section class="mb-5">
+    <h2 class="mb-4">Supported Devices</h2>
+    <div class="row text-center">
+        <div class="col-md-3 mb-4">
+            <i class="fas fa-desktop fa-3x mb-2"></i>
+            <h4>PC & Laptops</h4>
+            <p>Windows, macOS, Linux</p>
+        </div>
+        <div class="col-md-3 mb-4">
+            <i class="fas fa-mobile-alt fa-3x mb-2"></i>
+            <h4>Mobile Phones</h4>
+            <p>Android & iOS</p>
+        </div>
+        <div class="col-md-3 mb-4">
+            <i class="fas fa-tablet-alt fa-3x mb-2"></i>
+            <h4>Tablets</h4>
+            <p>All major devices</p>
+        </div>
+        <div class="col-md-3 mb-4">
+            <i class="fas fa-globe fa-3x mb-2"></i>
+            <h4>Browsers</h4>
+            <p>Chrome, Firefox, Safari, Edge</p>
+        </div>
+    </div>
+</section>
+
+<!-- Best Practices -->
+<section class="mb-5">
+    <h2 class="mb-4">Best Practices</h2>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5><i class="fas fa-image me-2"></i>High-Resolution Images</h5>
+                    <p>Use clear, vibrant images to grab attention</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5><i class="fas fa-text-width me-2"></i>Text Overlays</h5>
+                    <p>Add catchy phrases to summarize your video</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5><i class="fas fa-palette me-2"></i>Bright Colors</h5>
+                    <p>Use contrasting colors for visibility</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5><i class="fas fa-brush me-2"></i>Brand Consistency</h5>
+                    <p>Maintain a consistent style across thumbnails</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQs -->
+<section class="mb-5">
+    <h2 class="mb-4">FAQs</h2>
+    <div class="accordion" id="faqAccordion">
+        <div class="accordion-item">
+            <h3 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                    ❓ Is this free to use?
+                </button>
+            </h3>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Yes, our tool is 100% free with no hidden charges.
+                </div>
+            </div>
+        </div>
+        <!-- Add more FAQ items following same pattern -->
+    </div>
+</section>
+
+<!-- Conclusion -->
+<section class="text-center mt-5">
+    <h2 class="mb-4">Start Downloading Now! 🚀</h2>
+    <p class="lead mb-4">The ultimate tool for downloading high-resolution video thumbnails effortlessly</p>
+    <a href="#top" class="btn btn-primary btn-lg">Get Started</a>
+</section>
+{% endblock %}

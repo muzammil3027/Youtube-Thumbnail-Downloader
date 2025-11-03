@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Contact Us - YouTube Thumbnail Downloader{% endblock %}
+
+{% block content %}
+<div class="container-main">
+    <h1 class="display-5 fw-bold mb-4">Get in Touch</h1>
+    
+    <div class="row g-4">
+        <!-- Contact Methods -->
+        <div class="col-lg-4">
+            <div class="card-modern p-4 h-100">
+                <div class="icon-wrapper mb-3" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">
+                    <i class="fas fa-envelope fa-2x"></i>
+                </div>
+                <h3>Email Support</h3>
+                <p class="text-muted">Get direct assistance from our team</p>
+                <a href="mailto:support@thumbnailer.com" class="btn btn-accent">
+                    <i class="fas fa-paper-plane me-2"></i>Send Email
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card-modern p-4 h-100">
+                <div class="icon-wrapper mb-3" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                    <i class="fas fa-comments fa-2x"></i>
+                </div>
+                <h3>Social Media</h3>
+                <p class="text-muted">Connect with us online</p>
+                <div class="d-flex gap-3">
+                    <a href="#" class="btn btn-accent">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="btn btn-accent">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="#" class="btn btn-accent">
+                        <i class="fab fa-github"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card-modern p-4 h-100">
+                <div class="icon-wrapper mb-3" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                    <i class="fas fa-question-circle fa-2x"></i>
+                </div>
+                <h3>FAQs</h3>
+                <p class="text-muted">Find quick answers to common questions</p>
+                <a href="/faq" class="btn btn-accent">
+                    <i class="fas fa-search me-2"></i>Browse FAQs
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="card-modern p-4 mt-5">
+        <h2 class="mb-4">Direct Message</h2>
+        <form>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <input type="text" class="form-control input-modern" placeholder="Your Name" required>
+                </div>
+                <div class="col-md-6">
+                    <input type="email" class="form-control input-modern" placeholder="Your Email" required>
+                </div>
+                <div class="col-12">
+                    <textarea class="form-control input-modern" rows="5" 
+                              placeholder="Your Message" required></textarea>
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-accent px-4">
+                        <i class="fas fa-paper-plane me-2"></i>Send Message
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %} 
